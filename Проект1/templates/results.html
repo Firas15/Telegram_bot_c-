@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Результаты тестирования</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f2f2f2; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .actions { text-align: center; margin: 20px 0; }
+        .btn-clear {
+            background: red; color: white; border: none;
+            padding: 10px 20px; text-decoration: none;
+            border-radius: 5px; font-weight: bold;
+        }
+        .percent { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Результаты тестирования</h1>
+
+    {% if total > 0 %}
+        <table>
+            <tr>
+                <th>Студент</th>
+                <th>Группа</th>
+                <th>Баллы</th>
+                <th>Процент</th>
+                <th>Дата</th>
+            </tr>
+            {% for r in results %}
+            <tr>
+                <td>{{ r.full_name }}</td>
+                <td>{{ r.group }}</td>
+                <td>{{ r.score }}/{{ r.total }}</td>
+                <td class="percent">{{ r.percent }}%</td>
+                <td>{{ r.date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="actions">
+            <a href="/clear" class="btn-clear">Очистить все результаты</a>
+        </div>
+
+        <p style="text-align: center;">Всего записей: {{ total }}</p>
+    {% else %}
+        <p style="text-align: center;">Нет данных для отображения</p>
+    {% endif %}
+
+    {% if request.args.get('cleared') %}
+        <p style="color: green; text-align: center;">Все результаты были удалены!</p>
+    {% endif %}
+</body>
+</html>
